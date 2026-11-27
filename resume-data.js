@@ -3,7 +3,7 @@ window.resumeData = {
     site: {
         title: "尹天乐 - 个人简历",
         language: "zh-CN",
-        navOrder: ["overview", "education", "papers", "projects", "skills", "honors", "service"]
+        navOrder: ["overview", "papers", "education", "honors", "projects", "skills", "service"]
     },
 
     profile: {
@@ -74,17 +74,19 @@ window.resumeData = {
 
         papers: {
             enabled: true,
-            navLabel: "学术论文",
-            title: "学术论文",
+            navLabel: "代表论文",
+            title: "代表论文",
             note: "*表示通讯作者",
             highlightAuthors: ["Tianle Yin", "尹天乐"],
             sourceUrl: "https://scholar.google.com.hk/citations?user=wUmhWDgAAAAJ&hl=zh-CN",
+            // 将条目标为 representative: true，即可在首页的代表论文中展示。
             items: [
                 {
                     title: "Configuration Maintenance in Multi-Satellite Orbits via Co-Phase and Control Optimization",
                     authors: "Tianle Yin, Chengxi Zhang, Jihe Wang, Jin Wu, Renuganth Varatharajoo, Dezhi Xu, Bin Jiang",
                     venue: "IEEE Transactions on Aerospace and Electronic Systems",
                     year: 2025,
+                    representative: true,
                     details: "[发表，SCI 检索，JCR-Q1, IF=5.7]",
                 },
                 {
@@ -92,6 +94,7 @@ window.resumeData = {
                     authors: "Chengxi Zhang*, Tianle Yin*, Wenshuo Wang, Jin Wu, Jihe Wang, Yuhua Qi, Wei He",
                     venue: "IEEE Transactions on Aerospace and Electronic Systems",
                     year: 2025,
+                    representative: true,
                     details: "[发表，SCI 检索，JCR-Q1, IF=5.7]",
                 },
                 {
@@ -99,6 +102,7 @@ window.resumeData = {
                     authors: "Chengxi Zhang, Tianle Yin, Jihe Wang, Dezhi Xu, Zehui Mao and Bin Jiang",
                     venue: "IEEE Transactions on Aerospace and Electronic Systems",
                     year: 2026,
+                    representative: true,
                     details: "[发表，JCR-Q1, IF=5.7]"
                 },
                 {

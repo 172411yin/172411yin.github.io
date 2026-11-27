@@ -7,10 +7,15 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    document.title = data.site.title;
+    const isPublications = document.body.dataset.page === "publications";
+    document.title = isPublications ? `全部论文 - ${data.profile.name}` : data.site.title;
     document.documentElement.lang = data.site.language;
-    app.innerHTML = renderResume(data);
+    app.innerHTML = isPublications ? renderPublications(data.sections.papers) : renderResume(data);
     initializeInteractions();
+
+    if (window.location.hash) {
+        document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+    }
 });
 
 function escapeHtml(value) {
@@ -28,9 +33,11 @@ function renderResume(data) {
         .filter(([, section]) => section && section.enabled !== false);
 
     return `
-        <div class="container">
-            ${renderNavigation(enabledSections)}
-            ${renderHeader(data.profile)}
+        <div class="container resume-layout">
+            <aside class="resume-sidebar">
+                ${renderHeader(data.profile)}
+                ${renderNavigation(enabledSections)}
+            </aside>
             <main class="main-content">
                 ${enabledSections.map(([id, section]) => renderSection(id, section)).join("")}
             </main>
@@ -59,7 +66,7 @@ function renderHeader(profile) {
                     <img src="${escapeHtml(profile.photo)}" alt="${escapeHtml(profile.name)}" class="avatar">
                 </div>
                 <div class="header-content">
-                    <h1 class="name">${escapeHtml(profile.name)} ${escapeHtml(profile.englishName)}</h1>
+                    <h1 class="name">${escapeHtml(profile.name)} <span lang="en">${escapeHtml(profile.englishName)}</span></h1>
                     <p class="title">${escapeHtml(profile.headline)}</p>
                     <div class="contact-info">
                         ${profile.contacts.map(renderContact).join("")}
@@ -155,18 +162,45 @@ function renderInstitutionLink(item) {
 }
 
 function renderPapers(id, section) {
-    const papers = section.items.map((paper) => `
-        <div class="paper-item${paper.highlight ? " highlight" : ""}">
-            <p class="paper-title">${escapeHtml(paper.title)}</p>
-            <p class="paper-authors">${renderPaperAuthors(paper.authors, section.highlightAuthors)}</p>
-            <p class="paper-journal"><strong>${escapeHtml(paper.venue)}</strong>${paper.year ? `, ${escapeHtml(paper.year)}` : ""}${paper.details ? ` ${escapeHtml(paper.details)}` : ""}</p>
-        </div>
-    `).join("");
+    const featured = section.items.filter((paper) => paper.representative);
     const content = `
-        ${section.note ? `<p class="section-note">${escapeHtml(section.note)}</p>` : ""}
-        <div class="paper-list">${papers}</div>
+        ${renderPaperList(featured, section, true)}
+        <div class="paper-actions">
+            ${section.note ? `<p class="section-note">${escapeHtml(section.note)}</p>` : ""}
+            <a class="page-link" href="publications.html">查看全部论文（${section.items.length}） <span aria-hidden="true">→</span></a>
+        </div>
     `;
     return renderSectionFrame(id, section.title, content);
+}
+
+function renderPublications(section) {
+    const papers = [...section.items].sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
+    return `
+        <main class="container publications-layout">
+            <header class="publications-header">
+                <a class="page-link" href="index.html#papers"><span aria-hidden="true">←</span> 返回简历</a>
+                <h1>全部论文</h1>
+                <div class="paper-actions">
+                    ${section.note ? `<p class="section-note">${escapeHtml(section.note)}</p>` : ""}
+                    ${section.sourceUrl ? `<a class="page-link" href="${escapeHtml(section.sourceUrl)}" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">↗</span></a>` : ""}
+                </div>
+            </header>
+            ${renderPaperList(papers, section)}
+        </main>
+    `;
+}
+
+function renderPaperList(papers, section, featured = false) {
+    const heading = featured ? "h3" : "h2";
+    const cards = papers.map((paper) => `
+        <article class="paper-item${paper.highlight ? " highlight" : ""}">
+            <p class="paper-journal"><strong>${escapeHtml(paper.venue)}</strong>${paper.year ? ` · ${escapeHtml(paper.year)}` : ""}</p>
+            <${heading} class="paper-title">${escapeHtml(paper.title)}</${heading}>
+            <p class="paper-authors">${renderPaperAuthors(paper.authors, section.highlightAuthors)}</p>
+            ${!featured && paper.details ? `<p class="paper-details">${escapeHtml(paper.details)}</p>` : ""}
+        </article>
+    `).join("");
+    return `<div class="paper-list${featured ? " paper-list-featured" : ""}">${cards}</div>`;
 }
 
 function renderPaperAuthors(authors, highlightAuthors = []) {
@@ -197,7 +231,7 @@ function renderProjects(id, section) {
             </div>
         </div>
     `).join("");
-    return renderSectionFrame(id, section.title, content);
+    return renderSectionFrame(id, section.title, `<div class="project-grid">${content}</div>`);
 }
 
 function renderProjectImageLink(image, projectName) {
@@ -252,21 +286,6 @@ function isExternalUrl(url) {
 }
 
 function initializeInteractions() {
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", (event) => {
-            const target = document.querySelector(anchor.getAttribute("href"));
-            if (!target) {
-                return;
-            }
-
-            event.preventDefault();
-            target.scrollIntoView({
-                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-                block: "start"
-            });
-        });
-    });
-
     document.querySelectorAll(".contact-item").forEach((item) => {
         item.addEventListener("click", (event) => {
             const ripple = document.createElement("span");
