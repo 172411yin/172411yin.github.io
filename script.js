@@ -159,7 +159,7 @@ function renderPapers(id, section) {
         <div class="paper-item${paper.highlight ? " highlight" : ""}">
             <p class="paper-title">${escapeHtml(paper.title)}</p>
             <p class="paper-authors">${renderPaperAuthors(paper.authors, section.highlightAuthors)}</p>
-            <p class="paper-journal"><strong>${escapeHtml(paper.venue)}</strong>${paper.details ? ` ${escapeHtml(paper.details)}` : ""}</p>
+            <p class="paper-journal"><strong>${escapeHtml(paper.venue)}</strong>${paper.year ? `, ${escapeHtml(paper.year)}` : ""}${paper.details ? ` ${escapeHtml(paper.details)}` : ""}</p>
         </div>
     `).join("");
     const content = `

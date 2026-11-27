@@ -84,86 +84,102 @@ window.resumeData = {
                     title: "Configuration Maintenance in Multi-Satellite Orbits via Co-Phase and Control Optimization",
                     authors: "Tianle Yin, Chengxi Zhang, Jihe Wang, Jin Wu, Renuganth Varatharajoo, Dezhi Xu, Bin Jiang",
                     venue: "IEEE Transactions on Aerospace and Electronic Systems",
+                    year: 2025,
                     details: "[发表，SCI 检索，JCR-Q1, IF=5.7]",
                 },
                 {
                     title: "Clustering Strategy for Megaconstellation with Synergistic Energy and Size Considerations",
                     authors: "Chengxi Zhang*, Tianle Yin*, Wenshuo Wang, Jin Wu, Jihe Wang, Yuhua Qi, Wei He",
                     venue: "IEEE Transactions on Aerospace and Electronic Systems",
+                    year: 2025,
                     details: "[发表，SCI 检索，JCR-Q1, IF=5.7]",
                 },
                 {
-                    title: "Optimization-Driven Hierarchical Coordination Enables Sustainable Megaconstellation Operations",
+                    title: "Optimization-Driven Hierarchical Coordination for Sustainable Megaconstellation Operations",
                     authors: "Chengxi Zhang, Tianle Yin, Jihe Wang, Dezhi Xu, Zehui Mao and Bin Jiang",
                     venue: "IEEE Transactions on Aerospace and Electronic Systems",
-                    details: " [发表，JCR-Q1, IF=5.7]"
+                    year: 2026,
+                    details: "[发表，JCR-Q1, IF=5.7]"
                 },
                 {
                     title: "Maintenance of Co-orbital Satellite Configurations with Minimal Control Inputs",
                     authors: "Zheng Qiao, Tianle Yin*, Xiangwei Bu, Zhijian He, Jintao Cheng, Quan Li, Chengxi Zhang",
                     venue: "IEEE Journal on Miniaturization for Air and Space Systems",
-                    details: " [发表，EI/ESCI 检索，通讯作者]"
+                    year: 2026,
+                    details: "[发表，EI/ESCI 检索，通讯作者]"
                 },
                 {
                     title: "Optimization of Fuel Station Placement for On-Orbit Refueling of SSO Satellite Clusters",
                     authors: "Tianle Yin, Xiaoyu Zhu, Zhijian He, Jihe Wang, Kaixiang Yang, Chengxi Zhang",
-                    venue: "ICGNC2026",
+                    venue: "2026 International Conference on Guidance, Navigation and Control (ICGNC 2026)",
+                    year: 2026,
                     details: "广西桂林 [发表，oral，EI 会议]"
                 },
                 {
-                    title: "Data-Driven RUL Prediction of CMAPSS Jet Engines: A Swarm Intelligence-Optimized Transformer Approach",
-                    authors: "Hao Wu, Tianle Yin*",
-                    venue: "Aerospace Engineering Communications",
-                    details: "[通讯作者]"
-                },
-                {
                     title: "J2-Aware Joint Optimization of Fuel Station Placement and Satellite Assignment for SSO Satellite Clusters",
-                    authors: "Tianle Yin＊, Jiajing Zhu, Zheng Qiao, Shijie Xu, Lei Zhao",
+                    authors: "Tianle Yin*, Jiajing Zhu, Zheng Qiao, Shijie Xu, Lei Zhao",
                     venue: "Aerospace Engineering Communications",
+                    year: 2026,
                     details: "[发表，通讯作者]"
                 },
                 {
                     title: "Data-Driven RUL Prediction of CMAPSS Jet Engines: A Swarm Intelligence-Optimized Transformer Approach",
                     authors: "Hao Wu, Tianle Yin*",
                     venue: "Aerospace Engineering Communications",
+                    year: 2026,
                     details: "[发表，通讯作者]"
                 },
                 {
                     title: "Managing Mega-Constellations: A Starlink-Informed Review",
                     authors: "Tianle Yin, Zhijian He, Jin Wu, Renuganth Varatharajoo, Dezhi Xu, Chengxi Zhang",
                     venue: "Symmetry",
+                    year: 2026,
                     details: "[发表，综述-邀请稿，SCI 检索，JCR-Q2，IF=2.2]"
                 },
                 {
-                    title: "Uncertainty-Handling Balance of a Unicycle Robot with Low-Power Flywheel",
+                    title: "Uncertainty-Handling Balance of a Unicycle Robot with Low-Power Flywheels",
                     authors: "Weijie Xi, Tianle Yin, Zhe Liu, Jin Wu, Dezhi Xu, and Chengxi Zhang",
                     venue: "IEICE Transactions on Fundamentals of Electronics, Communications and Computer Sciences",
+                    year: 2026,
                     details: "[发表，SCI 检索，JCR-Q4，IF=0.4]"
                 },
                 {
                     title: "Resilient Attitude Control under Sensor-Actuator Faults via Varying-Self-Learning Observers",
                     authors: "Chengxi Zhang, Ruiqiu Lu, Tianle Yin, Zhijian He, Lining Tan, Bing Huang, Dezhi Xu",
                     venue: "Aerospace Systems",
+                    year: 2025,
                     details: "[发表，EI 检索]"
                 },
                 {
                     title: "Self-Learning Control to Attitude Stabilization with Integral Event-Triggered Mechanism",
                     authors: "Nu Yang, Tianle Yin, Zhijian He, Quan Li, Ming-Zhe Dai, and Chengxi Zhang",
                     venue: "Symmetry",
+                    year: 2026,
                     details: "[发表，SCI 检索，JCR-Q2，IF=2.2]"
                 },
                 {
                     title: "Fault-Tolerant Control of Industrial Pneumatic Valves using Self-Learning Observers",
                     authors: "Ruiqiu Lu, Tianle Yin, Lianren Zhang, Caisheng Wei, Wei Wang, Chengxi Zhang",
                     venue: "The 40th Youth Academic Annual Conference of Chinese Association of Automation (YAC2025)",
+                    year: 2025,
                     details: "河南郑州 [发表，EI 会议]"
                 },
+
                 {
-                    title: "基于协同相位与控制优化的多卫星轨道构型维持",
-                    authors: "尹天乐，李权，吴荩，张连仁，许德智，张承玺",
-                    venue: "2025 年江苏省研究生学术创新论坛",
-                    details: "[录用，最佳论文优秀奖]"
-                }
+                    title: "Adaptive Inertia and Damping Tuning for VSG Using Improved Harris Hawks Optimization",
+                    authors: "Rencai Hao, Tinglong Pan*, Tianle Yin*, Zhenyang Cai, Dezhi Xu, Chengxi Zhang",
+                    venue: "Applied System Innovation",
+                    year: 2026,
+                    details: "[录用，EI 检索，通讯作者]"
+                },
+
+                {
+                    title: "Multi-scale Temporal Learning for Robust Battery Remaining Useful Life Prediction",
+                    authors: "Chengxi Zhang, Ruiqin Zhang, Tianle Yin, Zhijian He, Jin Wu and Dezhi Xu",
+                    venue: "Mathematical Foundations of Computing",
+                    year: 2026,
+                    details: "[录用，EI 检索]"
+                },
 
             ]
         },
@@ -243,7 +259,8 @@ window.resumeData = {
                 "江南大学优秀研究生",
                 "江南大学优秀毕业研究生",
                 "中山大学一等学业奖学金(3/46)",
-                "江苏省研究生智能感知与自主控制学术创新论坛 最佳论文优秀奖 (2025年)"
+                "江苏省研究生智能感知与自主控制学术创新论坛 最佳论文优秀奖 (2025年)",
+                "获江苏省研究生工业智能学术创新论坛 二等奖(2026年)"
             ]
         },
 
